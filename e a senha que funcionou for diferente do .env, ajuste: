@@ -1,0 +1,19 @@
+                                                          Table "public.usuarios"
+    Column     |           Type           | Collation | Nullable |      Default      | Storage  | Compression | Stats target | Description 
+---------------+--------------------------+-----------+----------+-------------------+----------+-------------+--------------+-------------
+ id            | uuid                     |           | not null | gen_random_uuid() | plain    |             |              | 
+ email         | character varying(160)   |           | not null |                   | extended |             |              | 
+ nome          | character varying(120)   |           | not null |                   | extended |             |              | 
+ password_hash | text                     |           | not null |                   | extended |             |              | 
+ ativo         | boolean                  |           | not null | true              | plain    |             |              | 
+ criado_em     | timestamp with time zone |           | not null | now()             | plain    |             |              | 
+ atualizado_em | timestamp with time zone |           | not null | now()             | plain    |             |              | 
+Indexes:
+    "usuarios_pkey" PRIMARY KEY, btree (id)
+    "usuarios_email_key" UNIQUE CONSTRAINT, btree (email)
+Referenced by:
+    TABLE "usuarios_roles" CONSTRAINT "usuarios_roles_usuario_id_fkey" FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+Triggers:
+    trg_users_updated BEFORE UPDATE ON usuarios FOR EACH ROW EXECUTE FUNCTION set_updated_at()
+Access method: heap
+
